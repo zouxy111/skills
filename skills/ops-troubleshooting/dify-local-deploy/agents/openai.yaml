@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dify 本地部署"
+  short_description: "用 Docker/Colima 在本地部署并运行 Dify"
+  default_prompt: "Use this skill to locally deploy Dify with Docker on macOS or Linux, preferring the bundled scripts for deterministic setup and verification."

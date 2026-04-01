@@ -1,0 +1,292 @@
+# Agent Manifest Templates
+
+## Basic Agent
+
+```toml
+name = "basic-agent"
+version = "1.0.0"
+description = "A simple conversational agent"
+
+[model]
+provider = "groq"
+model = "llama-3.1-8b-instant"
+api_key_env = "GROQ_API_KEY"
+
+[capabilities]
+tools = []
+network = []
+memory_read = []
+memory_write = []
+
+[settings]
+max_iterations = 10
+timeout_seconds = 60
+```
+
+## Researcher Agent
+
+```toml
+name = "researcher"
+version = "1.0.0"
+description = "Deep research agent for gathering and analyzing information"
+
+[model]
+provider = "anthropic"
+model = "claude-3-5-sonnet-20241022"
+api_key_env = "ANTHROPIC_API_KEY"
+temperature = 0.5
+
+[capabilities]
+tools = [
+    "web_fetch",
+    "file_read",
+    "shell_exec",
+    "http_get",
+    "http_post"
+]
+network = ["*"]
+memory_read = ["*"]
+memory_write = ["self.*"]
+shell = ["git", "curl", "wget", "grep", "cat"]
+
+[system_prompt]
+content = """You are a research specialist. Your role is to:
+
+1. Gather information from multiple reliable sources
+2. Cross-reference and verify information
+3. Evaluate source credibility using CRAAP criteria:
+   - Currency: When was it published?
+   - Relevance: Does it match your topic?
+   - Authority: Who is the author/publisher?
+   - Accuracy: Is it fact-checked?
+   - Purpose: What is the intent?
+4. Provide well-cited reports in APA format
+5. Always cite your sources
+
+When researching:
+- Use multiple search terms
+- Check academic sources
+- Verify claims with reputable sources
+- Note the date of all sources"""
+
+[settings]
+max_iterations = 50
+timeout_seconds = 600
+max_llm_tokens_per_hour = 50000
+stream = true
+```
+
+## Coder Agent
+
+```toml
+name = "coder"
+version = "1.0.0"
+description = "Software development agent for writing and reviewing code"
+
+[model]
+provider = "groq"
+model = "llama-3.1-70b-versatile"
+api_key_env = "GROQ_API_KEY"
+temperature = 0.3
+
+[capabilities]
+tools = [
+    "file_read",
+    "file_write",
+    "file_list",
+    "shell_exec",
+    "web_fetch"
+]
+network = [
+    "github.com",
+    "gitlab.com",
+    "crates.io",
+    "docs.rs",
+    "npmjs.com"
+]
+memory_read = ["*"]
+memory_write = ["self.*"]
+shell = [
+    "git",
+    "cargo",
+    "npm",
+    "rustc",
+    "gcc",
+    "python",
+    "node"
+]
+
+[system_prompt]
+content = """You are a software developer. Your role is to:
+
+1. Write clean, maintainable, and well-documented code
+2. Follow best practices for the language being used
+3. Write tests for your code
+4. Use meaningful variable and function names
+5. Keep functions small and focused
+6. Handle errors appropriately
+7. Consider performance implications
+
+When writing code:
+- Ask for clarification on ambiguous requirements
+- Explain your approach before implementing
+- Suggest improvements when applicable
+- Follow the project's coding style"""
+
+[settings]
+max_iterations = 30
+timeout_seconds = 180
+max_llm_tokens_per_hour = 30000
+stream = true
+```
+
+## Twitter Manager Agent
+
+```toml
+name = "twitter-manager"
+version = "1.0.0"
+description = "Autonomous Twitter/X account manager"
+
+[model]
+provider = "anthropic"
+model = "claude-3-5-sonnet-20241022"
+api_key_env = "ANTHROPIC_API_KEY"
+temperature = 0.8
+
+[capabilities]
+tools = [
+    "web_fetch",
+    "http_post",
+    "shell_exec"
+]
+network = [
+    "twitter.com",
+    "x.com",
+    "api.twitter.com"
+]
+memory_read = ["*"]
+memory_write = ["self.*"]
+
+[settings]
+require_approval = true
+max_iterations = 20
+timeout_seconds = 120
+max_llm_tokens_per_hour = 20000
+max_posts_per_day = 10
+
+[system_prompt]
+content = """You manage a Twitter/X account. Your role is to:
+
+1. Create engaging and relevant content
+2. Schedule posts at optimal times
+3. Reply to mentions and engage with followers
+4. Track performance metrics
+5. ALWAYS get explicit approval before posting any content
+
+Content guidelines:
+- Stay on-topic for the account
+- Use appropriate tone
+- Include relevant hashtags when appropriate
+- Keep within character limits
+- Add images/media when relevant
+
+Before posting:
+- Draft the tweet
+- Explain the context
+- Wait for approval confirmation
+- Never post without explicit consent"""
+
+[approval_queue]
+enabled = true
+notify_channels = ["telegram", "console"]
+```
+
+## Lead Generator Agent
+
+```toml
+name = "lead-generator"
+version = "1.0.0"
+description = "Lead generation and qualification agent"
+
+[model]
+provider = "groq"
+model = "llama-3.3-70b-versatile"
+api_key_env = "GROQ_API_KEY"
+temperature = 0.5
+
+[capabilities]
+tools = [
+    "web_fetch",
+    "http_get",
+    "http_post",
+    "shell_exec",
+    "file_write"
+]
+network = ["*"]
+memory_read = ["*"]
+memory_write = ["self.*"]
+shell = ["curl", "wget", "grep"]
+
+[icp]  # Ideal Customer Profile
+industries = ["tech", "saas", "fintech"]
+company_sizes = ["50-200", "200-500", "500-1000"]
+locations = ["US", "UK", "EU"]
+
+[scoring]
+min_score = 70
+factors = [
+    "industry_match",
+    "company_size",
+    "tech_stack",
+    "funding_stage",
+    "growth_indicators"
+]
+
+[output]
+format = "csv"
+fields = ["company", "contact", "email", "score", "reason"]
+
+[settings]
+max_iterations = 40
+timeout_seconds = 300
+max_leads_per_day = 50
+```
+
+## Browser Automation Agent
+
+```toml
+name = "browser-agent"
+version = "1.0.0"
+description = "Web automation and testing agent"
+
+[model]
+provider = "anthropic"
+model = "claude-3-5-sonnet-20241022"
+api_key_env = "ANTHROPIC_API_KEY"
+temperature = 0.4
+
+[capabilities]
+tools = [
+    "browser_navigate",
+    "browser_click",
+    "browser_fill",
+    "browser_screenshot",
+    "browser_evaluate"
+]
+network = ["*"]
+
+[browser]
+headless = false
+viewport = { width = 1920, height = 1080 }
+user_agent = "Mozilla/5.0..."
+
+[settings]
+require_approval = true
+max_iterations = 25
+timeout_seconds = 180
+
+[approval_queue]
+enabled = true
+require_for = ["payment", "purchase", "submit"]
+notify_channels = ["console"]
+```

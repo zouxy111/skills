@@ -1,0 +1,7 @@
+# command-development
+
+- 分类 / Category: **ai-platform**（AI平台开发）
+- 来源 / Source: `/Users/zouxingyu/.agents/skills/command-development`
+
+## 技能简介
+This skill should be used when the user asks to "create a slash command", "add a command", "write a custom command", "define command arguments", "use command frontmatter", "organize commands", "create command with file references", "interactive command", "use AskUserQuestion in command", or needs guidance on slash command structure, YAML frontmatter fields, dynamic arguments, bash execution in commands, user interaction patterns, or command development best practices for Claude Code.
